@@ -1,0 +1,177 @@
+{
+  "experiment": "WinCLIP 4-shot few-shot evaluation",
+  "device": "xpu:0",
+  "device_name": "Intel(R) Arc(TM) Graphics",
+  "device_policy": "xpu_required_no_cpu_fallback",
+  "torch": "2.15.0+xpu",
+  "anomalib": "2.8.0",
+  "open_clip": "2.24.0",
+  "model": "WinClipModel",
+  "scales": [
+    2,
+    3
+  ],
+  "seed": 42,
+  "k_shot": 4,
+  "reference_source": "MVTec AD train/good only",
+  "prompt_embedding_initialization": "Anomalib constructor on CPU, then transferred with model to XPU; matches zero-shot baseline initialization path",
+  "reference_visual_encoding_device": "xpu:0",
+  "reference_visual_encoding_batch_size": 1,
+  "reference_manifest": "results/4shot_reference/reference_manifest_seed_42.csv",
+  "categories": [
+    "carpet",
+    "grid",
+    "leather",
+    "tile",
+    "wood"
+  ],
+  "evaluation_size": [
+    240,
+    240
+  ],
+  "mask_resize": "nearest",
+  "region_connectivity": 8,
+  "pixel_scores": "raw",
+  "pixel_pooling": "all test pixels per category",
+  "macro_average": "unweighted mean across five categories",
+  "image_fixed_threshold": 0.5,
+  "pixel_fixed_threshold": 0.5,
+  "fixed_threshold_rule": "score >= threshold; no test-label optimization; diagnostic operating point",
+  "fixed_threshold_note": "Raw anomaly scores are not calibrated probabilities. Fixed 0.5 is illustrative, not validated for deployment.",
+  "f1max": "test threshold sweep, diagnostic only",
+  "aupro_algorithm": "weighted ROC, tied scores grouped, exact trapezoidal integration to 0.30",
+  "aupro_fpr_limit": 0.3,
+  "model_source_sha256": "14a6540ce0f92bd0667e69ab00c8308145b9ef078b9a56e72c29063ec15bd494",
+  "reference_records": {
+    "carpet": [
+      {
+        "file_name": "012.png",
+        "source_path": "data/mvtec_ad/carpet/train/good/012.png",
+        "copied_path": "results/4shot_reference/reference_images/seed_42/carpet/012.png",
+        "sha256": "acd4c9828e485067ad2d3e9ac23c7917a9ce4969717cf76bcdfcb962beeb86dc"
+      },
+      {
+        "file_name": "057.png",
+        "source_path": "data/mvtec_ad/carpet/train/good/057.png",
+        "copied_path": "results/4shot_reference/reference_images/seed_42/carpet/057.png",
+        "sha256": "87e1b924baf6381c87e24d0336e15714618c1ceb641afeb66ef22143ca76f5ee"
+      },
+      {
+        "file_name": "125.png",
+        "source_path": "data/mvtec_ad/carpet/train/good/125.png",
+        "copied_path": "results/4shot_reference/reference_images/seed_42/carpet/125.png",
+        "sha256": "eeca20dfc76fe7bc21997b86acda2b120704fa936b65091ada0f0e2f0d350d43"
+      },
+      {
+        "file_name": "140.png",
+        "source_path": "data/mvtec_ad/carpet/train/good/140.png",
+        "copied_path": "results/4shot_reference/reference_images/seed_42/carpet/140.png",
+        "sha256": "d7aae8b5c98fae8a04dc61c52b887b192ab257d4e85e8d388ea90d499f5d65c5"
+      }
+    ],
+    "grid": [
+      {
+        "file_name": "126.png",
+        "source_path": "data/mvtec_ad/grid/train/good/126.png",
+        "copied_path": "results/4shot_reference/reference_images/seed_42/grid/126.png",
+        "sha256": "42254e269a65de91e2bf5f82e687499790bef5ab5bcb546199450c3ca150bc8e"
+      },
+      {
+        "file_name": "184.png",
+        "source_path": "data/mvtec_ad/grid/train/good/184.png",
+        "copied_path": "results/4shot_reference/reference_images/seed_42/grid/184.png",
+        "sha256": "56b154acc7fb1a6c7ff6f8ddff1f3f2860f5643824b1945bc48f7160bf55f958"
+      },
+      {
+        "file_name": "196.png",
+        "source_path": "data/mvtec_ad/grid/train/good/196.png",
+        "copied_path": "results/4shot_reference/reference_images/seed_42/grid/196.png",
+        "sha256": "2055aefcf3ba16235bf22eff07881afa0a6ef3940901765023be3377a3a53b80"
+      },
+      {
+        "file_name": "208.png",
+        "source_path": "data/mvtec_ad/grid/train/good/208.png",
+        "copied_path": "results/4shot_reference/reference_images/seed_42/grid/208.png",
+        "sha256": "75f633a9d34db593825ae0e651a415ce55e0fa1e08a3d9a210d55f4b3b17a7c0"
+      }
+    ],
+    "leather": [
+      {
+        "file_name": "000.png",
+        "source_path": "data/mvtec_ad/leather/train/good/000.png",
+        "copied_path": "results/4shot_reference/reference_images/seed_42/leather/000.png",
+        "sha256": "b9b62731f4a804dbf941ae1c1f99506c784f256f634f5b3f28ac429e246e0d6a"
+      },
+      {
+        "file_name": "097.png",
+        "source_path": "data/mvtec_ad/leather/train/good/097.png",
+        "copied_path": "results/4shot_reference/reference_images/seed_42/leather/097.png",
+        "sha256": "3689624d5261efe86aa7c82ae4eeab8f62d59cfa8609b192140623f3dfa82154"
+      },
+      {
+        "file_name": "108.png",
+        "source_path": "data/mvtec_ad/leather/train/good/108.png",
+        "copied_path": "results/4shot_reference/reference_images/seed_42/leather/108.png",
+        "sha256": "e9a7fe9c1b7c5cc1cdc05d2d7903bf65cbe88116c9f021d1ed18e398adb577df"
+      },
+      {
+        "file_name": "174.png",
+        "source_path": "data/mvtec_ad/leather/train/good/174.png",
+        "copied_path": "results/4shot_reference/reference_images/seed_42/leather/174.png",
+        "sha256": "bab6fff13888cbab300457a3471b907c58c6d4ad0372abf5d9f61551134b93f2"
+      }
+    ],
+    "tile": [
+      {
+        "file_name": "042.png",
+        "source_path": "data/mvtec_ad/tile/train/good/042.png",
+        "copied_path": "results/4shot_reference/reference_images/seed_42/tile/042.png",
+        "sha256": "f8d19ca52e054fb294eded8179a301c1fcc5bc631224814f7b40bda4f2d156bb"
+      },
+      {
+        "file_name": "113.png",
+        "source_path": "data/mvtec_ad/tile/train/good/113.png",
+        "copied_path": "results/4shot_reference/reference_images/seed_42/tile/113.png",
+        "sha256": "fc7cab3d23190a772d93c9ab2334885b44b668691e71e8fb8039d338ed487735"
+      },
+      {
+        "file_name": "134.png",
+        "source_path": "data/mvtec_ad/tile/train/good/134.png",
+        "copied_path": "results/4shot_reference/reference_images/seed_42/tile/134.png",
+        "sha256": "a313d838ab6b59ca3f9c020191d086a7d6376d0ae6186d027e53612ee381655f"
+      },
+      {
+        "file_name": "153.png",
+        "source_path": "data/mvtec_ad/tile/train/good/153.png",
+        "copied_path": "results/4shot_reference/reference_images/seed_42/tile/153.png",
+        "sha256": "3daa2808414792cbd8c4e5401eb134d2a38960b23368237843987358aa967094"
+      }
+    ],
+    "wood": [
+      {
+        "file_name": "032.png",
+        "source_path": "data/mvtec_ad/wood/train/good/032.png",
+        "copied_path": "results/4shot_reference/reference_images/seed_42/wood/032.png",
+        "sha256": "5ba39097d0407aff8dfc19b2bc100232c4f46745fabf785c733be887aab06522"
+      },
+      {
+        "file_name": "105.png",
+        "source_path": "data/mvtec_ad/wood/train/good/105.png",
+        "copied_path": "results/4shot_reference/reference_images/seed_42/wood/105.png",
+        "sha256": "1d7c3f582a932dcc54c54a8e374ccec961c66ba8e0ecff31bec77ee4cd070d86"
+      },
+      {
+        "file_name": "153.png",
+        "source_path": "data/mvtec_ad/wood/train/good/153.png",
+        "copied_path": "results/4shot_reference/reference_images/seed_42/wood/153.png",
+        "sha256": "76afb13671b2035bf03ab03dacb6d8abcee9d8e538d4ed2b012a8f1d3f237a5b"
+      },
+      {
+        "file_name": "222.png",
+        "source_path": "data/mvtec_ad/wood/train/good/222.png",
+        "copied_path": "results/4shot_reference/reference_images/seed_42/wood/222.png",
+        "sha256": "a21a5ded5c33349b53a0c07426280b7857cffebfd138c991c2ea5aba30ba240c"
+      }
+    ]
+  }
+}
